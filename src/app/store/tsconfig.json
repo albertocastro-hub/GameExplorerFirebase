@@ -1,0 +1,14 @@
+
+{
+  "extends": "../../../tsconfig.spec.json",
+  "compilerOptions": {
+    "types": [
+      "jasmine",
+      "node"
+    ],
+    "rootDir": "../../../src"
+  },
+  "include": [
+    "./*.spec.ts"
+  ]
+}

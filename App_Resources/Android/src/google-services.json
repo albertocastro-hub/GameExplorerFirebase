@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "535501681362",
+    "project_id": "gameexplorerfirebase",
+    "storage_bucket": "gameexplorerfirebase.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:535501681362:android:0c78610bacc79585b8b30b",
+        "android_client_info": {
+          "package_name": "org.nativescript.GameExplorerFirebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDi73zvw-qm2xuWvdRAMv2tZFoSLdAgJNA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

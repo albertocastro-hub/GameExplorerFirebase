@@ -1,0 +1,25 @@
+
+<GridLayout rows="auto, *">
+
+  <StackLayout row="0" class="p-15">
+    <Label
+      text="Google Maps"
+      class="h2 text-center">
+    </Label>
+
+    <Label
+      text="Ubicación: Zócalo de Ciudad de México"
+      class="text-center"
+      textWrap="true">
+    </Label>
+  </StackLayout>
+
+  <MapView
+    row="1"
+    [lat]="latitude"
+    [lng]="longitude"
+    [zoom]="zoom"
+    (ready)="onMapReady($event)">
+  </MapView>
+
+</GridLayout>

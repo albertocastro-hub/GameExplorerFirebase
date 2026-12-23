@@ -1,0 +1,80 @@
+
+.action-bar {
+  background-color: #171923;
+  color: white;
+}
+
+.action-bar-title {
+  font-size: 20;
+  font-weight: bold;
+  vertical-align: center;
+  color: white;
+}
+
+.page {
+  background-color: #10121b;
+}
+
+.search-container {
+  padding: 12;
+  background-color: #171923;
+}
+
+.search-input {
+  background-color: #252a3a;
+  color: white;
+  //placeholder-color: #9ca3af;
+  border-radius: 10;
+  padding: 10;
+  font-size: 15;
+}
+
+.game-list {
+  background-color: #10121b;
+}
+
+.game-card {
+  background-color: #202638;
+  border-radius: 12;
+  margin: 8 12;
+  padding: 14;
+}
+
+.game-title {
+  color: #ffffff;
+  font-size: 19;
+  font-weight: bold;
+  margin-bottom: 8;
+}
+
+.game-info {
+  color: #cbd5e1;
+  font-size: 13;
+  margin-top: 5;
+}
+
+.game-rating {
+  color: #facc15;
+  font-size: 13;
+  font-weight: bold;
+  margin-top: 5;
+}
+
+.game-category {
+  color: #60a5fa;
+  font-size: 13;
+  margin-top: 8;
+}
+.category-button {
+  background-color: #3b82f6;
+  color: white;
+  border-radius: 8;
+  margin-top: 8;
+  font-size: 14;
+}
+.validation-error {
+  color: #f87171;
+  font-size: 12;
+  margin-top: 5;
+  margin-left: 5;
+}

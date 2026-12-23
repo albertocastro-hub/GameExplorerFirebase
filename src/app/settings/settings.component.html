@@ -1,0 +1,60 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+
+  <GridLayout columns="50, *">
+    <Label
+      class="fas"
+      text="&#xf0c9;"
+      col="0"
+      (tap)="onDrawerButtonTap()"
+    ></Label>
+
+    <Label
+      class="action-bar-title"
+      text="Configuración"
+      col="1"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page" padding="20">
+
+    <Label
+      text="Perfil de usuario"
+      fontSize="24"
+      fontWeight="bold"
+      marginBottom="20"
+    ></Label>
+
+    <Label
+      text="Nombre de usuario"
+      class="game-info"
+      marginBottom="8"
+    ></Label>
+
+    <TextField
+      hint="Escribe tu nombre"
+      [(ngModel)]="username"
+      autocorrect="false"
+      autocapitalizationType="none"
+      class="search-input"
+    ></TextField>
+
+    <Button
+      text="Guardar nombre"
+      class="category-button"
+      (tap)="saveUsername()"
+      marginTop="15"
+    ></Button>
+
+    <Label
+      *ngIf="message"
+      [text]="message"
+      class="game-info"
+      textWrap="true"
+      marginTop="15"
+    ></Label>
+
+  </StackLayout>
+</ScrollView>

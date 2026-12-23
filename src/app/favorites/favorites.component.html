@@ -1,0 +1,89 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+
+  <GridLayout columns="50, *">
+    <Label
+      class="fas"
+      text="&#xf0c9;"
+      col="0"
+      (tap)="onDrawerButtonTap()"
+    ></Label>
+
+    <Label
+      text="Mis favoritos"
+      col="1"
+      class="action-bar-title"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="*" class="page">
+
+  <StackLayout>
+
+    <Label
+      text="Videojuegos guardados"
+      class="section-title"
+      margin="15"
+    ></Label>
+
+    <ListView
+      [items]="favorites"
+      class="game-list"
+      separatorColor="transparent"
+    >
+
+      <ng-template let-game="item">
+
+        <FlexboxLayout
+          flexDirection="column"
+          class="game-card"
+        >
+
+          <Label
+            [text]="game.title"
+            class="game-title"
+          ></Label>
+
+          <Label
+            [text]="'Género: ' + game.genre"
+            class="game-info"
+          ></Label>
+
+          <Label
+            [text]="'Plataforma: ' + game.platform"
+            class="game-info"
+          ></Label>
+
+          <Label
+            [text]="'Calificación: ' + game.rating"
+            class="game-rating"
+          ></Label>
+          <Button
+            text="Leer ahora"
+            class="category-button"
+            (tap)="readNow(game)"
+          ></Button>
+          <Button
+            text="Quitar de favoritos"
+            class="category-button"
+            (tap)="removeFavorite(game)"
+          ></Button>
+
+        </FlexboxLayout>
+
+      </ng-template>
+
+    </ListView>
+
+    <Label
+      *ngIf="favorites.length === 0"
+      text="Todavía no tienes videojuegos favoritos."
+      class="game-info"
+      textAlignment="center"
+      margin="20"
+    ></Label>
+
+  </StackLayout>
+
+</GridLayout>

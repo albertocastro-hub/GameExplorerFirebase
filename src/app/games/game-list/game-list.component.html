@@ -1,0 +1,159 @@
+
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+
+  <GridLayout columns="50, *">
+    <Label
+      class="fas"
+      text="&#xf0c9;"
+      col="0"
+      (tap)="onDrawerButtonTap()"
+    ></Label>
+
+    <Label
+      text="Game Explorer"
+      col="1"
+      class="action-bar-title"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, *" class="page">
+
+  <!-- Buscador -->
+  <StackLayout row="0" class="search-container">
+
+    <GridLayout columns="*, auto">
+
+      <TextField
+        col="0"
+        hint="Buscar por nombre o género..."
+        [(ngModel)]="searchText"
+        #searchModel="ngModel"
+        [appMinLength]="4"
+        class="search-input"
+      ></TextField>
+
+      <Button
+        col="1"
+        text="Buscar"
+        class="category-button"
+        (tap)="searchGames()"
+        [isEnabled]="!searchModel.invalid || !searchText"
+      ></Button>
+
+    </GridLayout>
+
+    <Label
+      *ngIf="searchModel.invalid && searchModel.dirty && searchText"
+      text="Escribe al menos 4 caracteres."
+      class="validation-error"
+    ></Label>
+
+    <Label
+      *ngIf="isLoading"
+      text="Consultando videojuegos..."
+      class="game-info"
+    ></Label>
+
+    <Label
+      *ngIf="errorMessage"
+      [text]="errorMessage"
+      class="validation-error"
+    ></Label>
+
+  </StackLayout>
+
+  <!-- Listado de videojuegos -->
+  <PullToRefresh
+    row="1"
+    (refresh)="onRefresh($event)"
+  >
+
+    <ListView
+      [items]="filteredGames"
+      class="game-list"
+      separatorColor="transparent"
+    >
+
+<ng-template let-game="item">
+
+  <FlexboxLayout
+    flexDirection="column"
+    class="game-card"
+  >
+
+    <!-- Área que abre las especificaciones -->
+    <FlexboxLayout
+      flexDirection="column"
+      (tap)="openGame(game)"
+    >
+
+      <Label
+        [text]="game.title"
+        class="game-title"
+        (longPress)="onGameLongPress(game)"
+      ></Label>
+
+      <FlexboxLayout
+        flexDirection="row"
+        justifyContent="space-between"
+      >
+        <Label
+          [text]="'Género: ' + game.genre"
+          class="game-info"
+        ></Label>
+
+        <Label
+          [text]="'Año: ' + game.year"
+          class="game-info"
+        ></Label>
+      </FlexboxLayout>
+
+      <FlexboxLayout
+        flexDirection="row"
+        justifyContent="space-between"
+      >
+        <Label
+          [text]="'Plataforma: ' + game.platform"
+          class="game-info"
+        ></Label>
+
+        <Label
+          [text]="'Calificación: ' + game.rating"
+          class="game-rating"
+        ></Label>
+      </FlexboxLayout>
+
+      <Label
+        [text]="'Categoría: ' + game.category"
+        class="game-category"
+      ></Label>
+
+    </FlexboxLayout>
+
+    <!-- Estrella independiente del área de detalles -->
+    <Label
+      [text]="isFavorite(game) ? '★' : '☆'"
+      [color]="isFavorite(game) ? '#FFD700' : '#FFFFFF'"
+      fontSize="28"
+      horizontalAlignment="center"
+      (tap)="toggleFavorite(game)"
+    ></Label>
+
+    <!-- Botón para cambiar categoría -->
+    <Button
+      text="Cambiar categoría"
+      class="category-button"
+      (tap)="animateButton($event); changeCategory(game)"
+    ></Button>
+
+  </FlexboxLayout>
+
+</ng-template>
+    
+    </ListView>
+
+  </PullToRefresh>
+
+</GridLayout>

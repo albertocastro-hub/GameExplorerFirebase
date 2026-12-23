@@ -1,0 +1,132 @@
+
+<ActionBar class="action-bar">
+  <NavigationButton
+    visibility="hidden">
+  </NavigationButton>
+
+  <GridLayout columns="50, *">
+    <Label
+      text="&#xf0c9;"
+      class="fas"
+      verticalAlignment="center"
+      (tap)="onDrawerButtonTap()">
+    </Label>
+
+    <Label
+      text="Game Explorer"
+      class="action-bar-title"
+      col="1"
+      verticalAlignment="center">
+    </Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-20">
+
+    <Label
+      text="¡Bienvenido a Game Explorer!"
+      class="h2 text-center"
+      textWrap="true">
+    </Label>
+
+    <Label
+      [text]="'Hola, ' + username"
+      class="h3 text-center"
+      textWrap="true">
+    </Label>
+
+    <Label
+      text="Explora videojuegos, guarda tus favoritos y comparte tu experiencia."
+      class="text-center m-b-20"
+      textWrap="true">
+    </Label>
+
+    <StackLayout class="m-b-20">
+      <Label
+        text="Compartir experiencia"
+        class="h2 text-center">
+      </Label>
+
+      <Button
+        text="Tomar fotografía"
+        class="btn btn-primary"
+        (tap)="takePhoto()">
+      </Button>
+
+      <Image
+        *ngIf="capturedImage"
+        [src]="capturedImage"
+        stretch="aspectFit"
+        height="250"
+        class="m-t-10 m-b-10">
+      </Image>
+
+      <Button
+        text="Compartir texto"
+        class="btn btn-outline"
+        (tap)="shareText()">
+      </Button>
+
+      <Button
+        text="Compartir fotografía"
+        class="btn btn-outline"
+        [isEnabled]="!!capturedImage"
+        (tap)="sharePhoto()">
+      </Button>
+    </StackLayout>
+
+    <StackLayout>
+      <Label
+        text="Mi lista de lectura"
+        class="h2 text-center m-b-10">
+      </Label>
+
+      <Label
+        *ngIf="readingList.length === 0"
+        text="Todavía no tienes videojuegos en tu lista de lectura."
+        class="text-center"
+        textWrap="true">
+      </Label>
+
+      <ListView
+        *ngIf="readingList.length > 0"
+        [items]="readingList"
+        height="300">
+
+        <ng-template let-game="item">
+          <GridLayout
+            columns="*, auto"
+            rows="auto"
+            class="p-10">
+
+            <StackLayout col="0">
+              <Label
+                [text]="game.title"
+                class="h3"
+                textWrap="true">
+              </Label>
+
+              <Label
+                [text]="game.genre + ' | ' + game.platform"
+                class="text-muted"
+                textWrap="true">
+              </Label>
+            </StackLayout>
+
+            <Button
+              text="Quitar"
+              col="1"
+              class="btn btn-outline"
+              verticalAlignment="center"
+              (tap)="removeFromReading(game)">
+            </Button>
+
+          </GridLayout>
+        </ng-template>
+
+      </ListView>
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>
